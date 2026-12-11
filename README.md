@@ -1,26 +1,24 @@
-# Fret / Forma — GitHub Pages
+# Fret / Forma — guitar practice trainer
 
-This standalone export is based on the deployed `index.html` supplied by the site owner. The trainer’s application JavaScript, CSS, content, and layout are unchanged. Only the ChatGPT Sites widget and Cloudflare challenge injection have been removed, and the two root-relative asset references have been made relative so that hosting under `/fret-forma/` works. The original manifest and icon files were not included with the supplied HTML; equivalent local metadata and PNG icons were created using the original inline brand mark. This is an export of the delivered frontend, not a clone of the private Sites repository or a byte-identical copy of its hosting assets.
+A bilingual (English / Portuguese fixed-do) static guitar trainer for standard tuning, with CAGED as the starting tab. Runs locally in the browser; no login, backend, dependencies, or third-party audio tracks.
 
-## Publish on GitHub Pages
+## Updating an existing GitHub Pages site
 
-1. Extract the ZIP. Create a repository (for example `fret-forma`) at https://github.com/new. A public repository can use GitHub Pages on GitHub Free.
-2. Upload the **contents** of this folder into the root of the repository, including `index.html`, `manifest.webmanifest`, all three PNG icons, `README.md`, and `.nojekyll` (a hidden empty file). Do not upload only the ZIP. `index.html` should be visible at the repository root, not inside an extra folder. If the web upload omits `.nojekyll`, use Add file → Create new file and create an empty file named `.nojekyll`.
-3. Commit the files to `main`.
-4. Go to Settings → Pages → Build and deployment. Choose Deploy from a branch, select `main` and `/(root)`, then Save.
-5. After GitHub reports that deployment succeeded, open the URL displayed under Settings → Pages (typically `https://YOUR-USERNAME.github.io/fret-forma/`).
-6. On iPhone, open that HTTPS URL in Safari and use Share → Add to Home Screen. The mobile app icon and manifest are included. Offline caching is not provided by a service worker.
+**Only `index.html` has to be replaced** if your repository already contains the original Fret / Forma export. The existing relative web manifest, Home Screen icons, and `.nojekyll` file can stay in place. Upload the new `index.html` at the repository root and commit it. The Pages deployment will update automatically. Refresh your browser after the deployment finishes.
 
-Official instructions: https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site
+For a fresh deployment, extract the ZIP and upload the individual files at your repository root, not the ZIP itself. In GitHub, set Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save. Use the Visit site link in Pages settings once deployment finishes.
 
-## Files
+The file paths are relative, so the app works both at a GitHub Pages project subpath and at the root of a static host. All styles, chord data, fretboard logic, quiz logic, and sound synthesis are embedded in `index.html`. The manifest and icons support an iPhone Home Screen shortcut. A network connection is needed to load the hosted page; this export does not install an offline service worker.
 
-- `index.html`: the original trainer, including inline CSS and JavaScript. No build step, npm packages, API key, account or backend required.
-- `manifest.webmanifest`, `apple-touch-icon.png`, `icon-192.png`, `icon-512.png`: local Home Screen / web app metadata and icons.
-- `.nojekyll`: serves the static files directly.
+## What's new
 
-The app contains 16 chord types in 12 roots, five major/minor CAGED forms, practical variant grips, bilingual note and chord names, fretboard exploration, major/minor scales and pentatonic maps, quizzes, touch-friendly controls, and synthesized plucked-note audio. The existing external lesson links are optional and require internet access. Audio depends on browser Web Audio support and a tap to activate it.
+- Four tabs, CAGED first: CAGED, Explore notes, Practice quiz, Improvise. The reference notes are shown only in Explore notes. The original hero and branding text have been removed from the practice screen.
+- 49 chord types, organized into nine families, in all 12 roots. 217 base grips / 2,604 transposed first-position grips. Major/minor retain all five CAGED forms. Other qualities use selected movable voicings located around two to five CAGED areas. The list is not an exhaustive catalog of all possible inversions or fingerings.
+- Choose both enharmonic root names, sharp roots, flat roots, or conventional spellings. Chord tones retain correct interval spellings. Tap a fret to see its alternate common name when both root spellings are selected.
+- Each selected grip has an exact play/mute marker on every string: × mute, ○ open, number = fret. Select one grip rather than All grips to see these indicators. The string-by-string panel gives the actual sounded notes (including duplicates) in both languages and has a Hear grip button. Extended voicings disclose omitted degrees rather than implying all formula notes are played. All-grips maps are comparative overlays, not a single fingering.
+- The four quizzes remain intact; All chord types includes the expanded library. Note sounds are generated with Web Audio. The Note sound on/off button controls individual note clicks, not the explicit Hear grip or backing-loop controls.
+- The new Improvise tab contains six original harmonic exercises: major pop (I–V–vi–IV), minor pop (i–VI–III–VII), 12-bar blues, major jazz (ii7–V7–Imaj7), Dorian vamp (i7–IV7), and minor jazz (iiø7–V7♭9–i(maj7)). All can be transposed and looped at adjustable tempos. Choose a bar, hear the progression, and switch between a key scale, pentatonic, chord-by-chord modes, or chord tones only. The current chord tones are green, recommended scale notes pale green, and chord tones outside the selected scale amber. A ring marks the current chord root. Tap Play to start; playback stops when leaving Improvise or hiding the page. These are synthesized exercises, not recordings; the scale suggestions are starting points, not rules that every note must sound consonant.
 
-## Updating
+## Validation and limitations
 
-Edit `index.html` (and assets when necessary) and commit the changes to the deployment branch. GitHub Pages publishes the updated files. The GitHub copy is independent of the existing ChatGPT Sites deployment; updates do not synchronize automatically. GitHub Pages on a public repository makes the website and its code public. No authentication is included.
+Automated note checks verified all 2,604 transposed grips against their formulas, including required notes and disclosed optional omissions, with no duplicate grips within the same root/quality. They also checked all four root-spelling choices, the six progressions' key/mode pitch sets (blues deliberately uses expressive tensions), and the four quiz flows. The interactive page, playback state, chord transitions, and phone-sized touch controls were tested in Chromium. Real iPhone Safari, actual audio listening quality, and the live GitHub deployment were not tested. Generated movable voicings are selected with reach/finger-count heuristics; hand comfort and fingerings can vary. Some grips require a barre, a stretch, or plucking selected strings instead of strumming all six.
