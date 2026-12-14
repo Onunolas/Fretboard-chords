@@ -1,24 +1,36 @@
-# Fret / Forma — guitar practice trainer
+# Fret / Forma — V3
 
-A bilingual (English / Portuguese fixed-do) static guitar trainer for standard tuning, with CAGED as the starting tab. Runs locally in the browser; no login, backend, dependencies, or third-party audio tracks.
+Bilingual English / European Portuguese guitar practice for standard tuning (E A D G B E). Static, client-side app: no login, backend, dependencies or third-party audio tracks.
 
-## Updating an existing GitHub Pages site
+## Update your existing GitHub Pages site
 
-**Only `index.html` has to be replaced** if your repository already contains the original Fret / Forma export. The existing relative web manifest, Home Screen icons, and `.nojekyll` file can stay in place. Upload the new `index.html` at the repository root and commit it. The Pages deployment will update automatically. Refresh your browser after the deployment finishes.
+Only **index.html** needs replacing if you already uploaded a previous Fret / Forma GitHub package. The manifest, icons and `.nojekyll` can stay in place.
 
-For a fresh deployment, extract the ZIP and upload the individual files at your repository root, not the ZIP itself. In GitHub, set Settings → Pages → Deploy from a branch → `main` → `/(root)` → Save. Use the Visit site link in Pages settings once deployment finishes.
+1. Open the repository on GitHub.
+2. Select Add file → Upload files, and upload the new `index.html` to the repository root.
+3. Commit changes. Wait for the Pages deployment to complete, then refresh your website in Safari or your browser.
 
-The file paths are relative, so the app works both at a GitHub Pages project subpath and at the root of a static host. All styles, chord data, fretboard logic, quiz logic, and sound synthesis are embedded in `index.html`. The manifest and icons support an iPhone Home Screen shortcut. A network connection is needed to load the hosted page; this export does not install an offline service worker.
+For a fresh deployment, extract this ZIP and upload all seven individual files to the repository root (not the ZIP or a containing folder). In Settings → Pages, select Deploy from a branch → `main` → `/(root)` and Save. Open the address shown under Visit site when deployment completes.
 
-## What's new
+The app uses relative paths and works at a GitHub Pages project subpath. The manifest and icons support an iPhone Home Screen shortcut. A network connection is needed to load the hosted page; no offline service worker is installed.
 
-- Four tabs, CAGED first: CAGED, Explore notes, Practice quiz, Improvise. The reference notes are shown only in Explore notes. The original hero and branding text have been removed from the practice screen.
-- 49 chord types, organized into nine families, in all 12 roots. 217 base grips / 2,604 transposed first-position grips. Major/minor retain all five CAGED forms. Other qualities use selected movable voicings located around two to five CAGED areas. The list is not an exhaustive catalog of all possible inversions or fingerings.
-- Choose both enharmonic root names, sharp roots, flat roots, or conventional spellings. Chord tones retain correct interval spellings. Tap a fret to see its alternate common name when both root spellings are selected.
-- Each selected grip has an exact play/mute marker on every string: × mute, ○ open, number = fret. Select one grip rather than All grips to see these indicators. The string-by-string panel gives the actual sounded notes (including duplicates) in both languages and has a Hear grip button. Extended voicings disclose omitted degrees rather than implying all formula notes are played. All-grips maps are comparative overlays, not a single fingering.
-- The four quizzes remain intact; All chord types includes the expanded library. Note sounds are generated with Web Audio. The Note sound on/off button controls individual note clicks, not the explicit Hear grip or backing-loop controls.
-- The new Improvise tab contains six original harmonic exercises: major pop (I–V–vi–IV), minor pop (i–VI–III–VII), 12-bar blues, major jazz (ii7–V7–Imaj7), Dorian vamp (i7–IV7), and minor jazz (iiø7–V7♭9–i(maj7)). All can be transposed and looped at adjustable tempos. Choose a bar, hear the progression, and switch between a key scale, pentatonic, chord-by-chord modes, or chord tones only. The current chord tones are green, recommended scale notes pale green, and chord tones outside the selected scale amber. A ring marks the current chord root. Tap Play to start; playback stops when leaving Improvise or hiding the page. These are synthesized exercises, not recordings; the scale suggestions are starting points, not rules that every note must sound consonant.
+## V3 chord tools
+
+- **62 named chord types**, in nine families and all twelve roots. The original 49 types remain and 13 common combined alterations / extensions were added. All 27 previously empty chord/area combinations now have note-valid grips, yielding 310 primary area entries and 3,720 transpositions.
+- CAGED remains first, with the original five major/minor forms and existing voicings retained. Choose C, A, G, E or D, then the **Voicing / posição** dropdown for alternatives. All areas is an overlay of the primary grip for each area, not a single fingering. The same grip may legitimately appear in overlapping areas. Fifteen primary entries use a lower-string-root D-area extension instead of a literal D shape, and are labelled accordingly.
+- **More voicings & chord tools** is collapsed by default. It contains inversions / slash chords with chord-tone bass, triads on each of the four adjacent three-string groups, and rootless voicings for seventh and extended chords. Choose the bass interval in inversions and triads. Rootless voicings deliberately omit the root; use with a bassist or accompaniment providing it.
+- **Show suggested fingers and barres** adds numbers to the selected grip and fretboard. Fingers 1–4 mean index, middle, ring and little finger. The suggestions use a simple four-finger / barre feasibility heuristic, not a hand-specific fingering prescription. No difficulty ratings.
+- **Custom chord builder** supports two to six distinct pitch classes including the root. Select intervals and Apply custom formula, then choose any root. All selected notes are required; if no compact grip is found, the app says so rather than silently dropping a tone. The custom formula lives in the current page session.
+- The original bilingual note labels, enharmonic spelling selector, open/muted-string markers, sounded-note list, omitted-degree notices, and synthesized Hear grip playback remain. Solid markers are actual played frets; nearby scale or chord notes are pale green.
+
+## Other practice sections
+
+- Explore notes: English and Portuguese fixed-do labels, note sounds, note-location filters.
+- Practice quiz: find, name, translate and CAGED recognition. Ambiguous overlapping grips and D-area extensions are excluded from recognition questions. The expanded shape quiz includes only chord types that have at least two unambiguous default shapes; all 62 types remain in the chord library. The quiz's All recognizable chord types option uses 57 eligible types.
+- Improvise: the six original synthesized backing exercises are preserved: major pop, minor pop, 12-bar blues, major jazz, Dorian vamp and minor jazz. Transpose, adjust tempo, loop and choose key scales, pentatonics, chord-by-chord modes or chord tones. Green highlights follow the current chord, pale green marks suggested scale notes, amber indicates chord tones outside the selected scale. The scale suggestions are starting points, not guarantees of consonance. Playback stops when leaving Improvise or hiding the page.
 
 ## Validation and limitations
 
-Automated note checks verified all 2,604 transposed grips against their formulas, including required notes and disclosed optional omissions, with no duplicate grips within the same root/quality. They also checked all four root-spelling choices, the six progressions' key/mode pitch sets (blues deliberately uses expressive tensions), and the four quiz flows. The interactive page, playback state, chord transitions, and phone-sized touch controls were tested in Chromium. Real iPhone Safari, actual audio listening quality, and the live GitHub deployment were not tested. Generated movable voicings are selected with reach/finger-count heuristics; hand comfort and fingerings can vary. Some grips require a barre, a stretch, or plucking selected strings instead of strumming all six.
+Automated checks verified all 3,720 primary transpositions and 166,044 generated grip transposition checks (including alternate, slash, rootless, triad and representative custom formulas). The checks verify actual pitch classes, required tones, optional omissions, actual bass or absent root, string group for triads, and fret limits. Counts are tested instances, not counts of unique fingerings. The library is not an exhaustive catalog of every possible chord name, inversion, altered tension or fingering.
+
+Phone-sized and desktop Chromium in-memory browser tests passed for the original E7 C form, a newly filled Dadd9 form, alternate selection, inversions, all four triad groups, finger overlays, rootless grips, the custom builder, all four quiz flows, all six backing exercises and advancing Web Audio playback. These checks were performed on the packaged release before deployment. Actual hand comfort and physical iPhone Safari behavior have not been verified.
